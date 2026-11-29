@@ -1,4 +1,4 @@
-# Nithin Kumar M — Portfolio
+# Nithin Kumar M - Portfolio
 
 Personal portfolio and résumé, built with Next.js, TypeScript, and Tailwind CSS.
 
@@ -50,4 +50,4 @@ Open [localhost:4174](http://localhost:4174).
 
 ## Deployment
 
-Pushes to `main` deploy through [GitHub Actions](.github/workflows/deploy.yml). Set **Settings → Pages → Source** to **GitHub Actions**.
+Pushes to `main` deploy through [GitHub Actions](.github/workflows/deploy.yml).
