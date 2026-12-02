@@ -15,7 +15,7 @@ export default function Hero() {
           className="hero-portrait"
         />
         <div className="hero-copy">
-          <p className="hero-kicker"><span aria-hidden="true" />{profile.specialty} · {profile.role}</p>
+          <p className="hero-kicker">{profile.specialty} · {profile.role}</p>
           <h1 id="hero-heading" className="hero-name">Nithin <br />Kumar M</h1>
           <p className="hero-intro">{profile.headline}</p>
           <p className="hero-description">At {profile.employer}, I work with internal teams and clients on AI, web, API, and cloud security, vendor risk, and automation.</p>
