@@ -1,297 +1,307 @@
 {
   "source": "https://github.com/nithin0x/myblogsite.git",
-  "sourceCommit": "ce9ad0a472e14c22607c677088ff66459c5600df",
-  "updatedAt": "2026-10-24T11:17:30.777Z",
+  "sourceCommit": "a9bb1c3cf66dcc607bee4f7839aef28020624f41",
+  "updatedAt": "2026-12-05T10:30:48.368Z",
   "items": [
+    {
+      "id": "/blogs/http-deep-dive-blog/",
+      "title": "HTTP Deep Dive",
+      "summary": "HTTP requests and responses explained through curl examples, with notes on HTTPS, cookies, CORS, caching, and web testing.",
+      "url": "https://nithin0x.space/blogs/http-deep-dive-blog/",
+      "platform": "Research",
+      "kind": "Blog",
+      "updatedAt": "2026-11-29T20:39:17.000Z",
+      "readingMinutes": 33
+    },
+    {
+      "id": "/blogs/adcs-attacks/",
+      "title": "AD CS Attacks (ESC1 to ESC16)",
+      "summary": "How AD CS attacks from ESC1 to ESC16 work, the permissions they need, and how to fix the misconfigurations.",
+      "url": "https://nithin0x.space/blogs/adcs-attacks/",
+      "platform": "Research",
+      "kind": "Blog",
+      "updatedAt": "2026-11-29T19:52:17.000Z",
+      "readingMinutes": 14
+    },
+    {
+      "id": "/blogs/computer-and-c-programming-basics/",
+      "title": "Computer & C Programming Basics",
+      "summary": "How a computer runs C code, with examples of types, pointers, memory, input validation, files, and debugging.",
+      "url": "https://nithin0x.space/blogs/computer-and-c-programming-basics/",
+      "platform": "Research",
+      "kind": "Blog",
+      "updatedAt": "2026-11-29T19:52:17.000Z",
+      "readingMinutes": 31
+    },
     {
       "id": "/write-ups/hack-smarter/404-bank-walkthrough/",
       "title": "404 Bank Walkthrough",
-      "summary": "Hack Smarter 404 Bank walkthrough: initial access, enumeration, credential theft, lateral movement, and privilege escalation in an Active Directory lab.",
+      "summary": "Hack Smarter 404 Bank: recover credentials from an internal application, follow delegated AD permissions, and abuse a certificate template.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/404-bank-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 13
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 11
     },
     {
       "id": "/write-ups/infinity-learning/abusing-ssm-parameter-access/",
       "title": "Abusing SSM Parameter Access Walkthrough",
-      "summary": "Abuse Lambda as an execution proxy to retrieve restricted AWS SSM Parameter Store secrets via over-permissioned service roles and indirect access.",
+      "summary": "Read restricted SSM Parameter Store data through a Lambda function that the starting IAM user can invoke.",
       "url": "https://nithin0x.space/write-ups/infinity-learning/abusing-ssm-parameter-access/",
       "platform": "Infinity Learning",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 3
-    },
-    {
-      "id": "/blogs/adcs-attacks/",
-      "title": "AD CS Attacks (ESC1 to ESC15)",
-      "summary": "Deep dive into AD CS vulnerabilities ESC1–ESC15: attack mechanics, exploitation tools, and remediation for each certificate escalation path.",
-      "url": "https://nithin0x.space/blogs/adcs-attacks/",
-      "platform": "Research",
-      "kind": "Blog",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 13
     },
     {
       "id": "/write-ups/hack-smarter/arasaka-walkthrough/",
       "title": "Arasaka Walkthrough",
-      "summary": "Hack Smarter Arasaka walkthrough: escalate from low-privileged user to Domain Administrator via Kerberoasting and AD CS abuse.",
+      "summary": "Hack Smarter Arasaka: start as faraday, use Kerberoasting and delegated permissions, then abuse AD CS to reach a privileged account.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/arasaka-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 7
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 6
     },
     {
       "id": "/write-ups/infinity-learning/assume--decrypt-or-vice-versa/",
       "title": "Assume & Decrypt (or vice versa) Walkthrough",
-      "summary": "Chain minimal IAM privileges, role assumption with external IDs, and KMS decrypt permissions to access encrypted S3 objects and escalate privileges.",
+      "summary": "Assume an IAM role with an external ID and use its S3 and KMS permissions to download the encrypted flag.",
       "url": "https://nithin0x.space/write-ups/infinity-learning/assume--decrypt-or-vice-versa/",
       "platform": "Infinity Learning",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 3
     },
     {
       "id": "/write-ups/vulnlab/baby-walkthrough/",
       "title": "Baby Walkthrough",
-      "summary": "Vulnlab Baby walkthrough: LDAP enumeration, password spraying, BloodHound analysis, and SeBackupPrivilege abuse for full Active Directory compromise.",
+      "summary": "Vulnlab Baby: find a password in LDAP, gain access through a password change, and use Backup Operators privileges to recover domain credentials.",
       "url": "https://nithin0x.space/write-ups/vulnlab/baby-walkthrough/",
       "platform": "Vulnlab",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 7
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 6
     },
     {
       "id": "/write-ups/cloudgoat/beanstalk-secrets-walkthrough/",
       "title": "Beanstalk Secrets Walkthrough",
-      "summary": "Exploit AWS Elastic Beanstalk misconfigurations: enumerate exposed environment variables and abuse excessive IAM permissions for privilege escalation.",
+      "summary": "CloudGoat Beanstalk Secrets: read exposed environment credentials, create an admin user's access key, and retrieve the flag.",
       "url": "https://nithin0x.space/write-ups/cloudgoat/beanstalk-secrets-walkthrough/",
       "platform": "CloudGoat",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 3
     },
     {
       "id": "/write-ups/vulnlab/breach-walkthrough/",
       "title": "Breach Walkthrough",
-      "summary": "Vulnlab Breach: SMB enumeration, NTLM coercion, Kerberoasting, Silver Ticket attacks, and SeImpersonatePrivilege abuse for full domain compromise.",
+      "summary": "Vulnlab Breach: capture NTLM authentication, Kerberoast an MSSQL account, forge a Silver Ticket, and use SeImpersonatePrivilege to reach SYSTEM.",
       "url": "https://nithin0x.space/write-ups/vulnlab/breach-walkthrough/",
       "platform": "Vulnlab",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 7
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 6
     },
     {
       "id": "/write-ups/hack-smarter/building-magic-walkthrough/",
       "title": "Building Magic Walkthrough",
-      "summary": "Hack Smarter Building Magic: leaked credentials to full AD compromise via Kerberoasting, password spraying, BloodHound, and LNK-based NTLM relay.",
+      "summary": "Hack Smarter Building Magic: use leaked hashes, password spraying, BloodHound, and NTLM coercion to work through an AD attack path.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/building-magic-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 6
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 5
     },
     {
       "id": "/write-ups/vulnlab/cicada-walkthrough/",
       "title": "Cicada Walkthrough",
-      "summary": "Vulnlab Cicada: NFS enumeration, Kerberos relay attacks, AD CS abuse, and certificate-based authentication for full Active Directory domain compromise.",
+      "summary": "Vulnlab Cicada: recover credentials from NFS, request a Kerberos ticket, and relay authentication to AD CS to obtain an Administrator certificate.",
       "url": "https://nithin0x.space/write-ups/vulnlab/cicada-walkthrough/",
       "platform": "Vulnlab",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 5
     },
     {
       "id": "/write-ups/hack-smarter/data-secrets-walkthrough/",
       "title": "Data Secrets Walkthrough",
-      "summary": "Hack Smarter Data Secrets: exploit AWS through IAM enumeration, EC2 compromise, and lateral movement to access Secrets Manager.",
+      "summary": "Hack Smarter Data Secrets: follow EC2 user data, SSH access, instance role credentials, and Lambda configuration to reach Secrets Manager.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/data-secrets-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 3
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 4
     },
     {
       "id": "/write-ups/cloudgoat/ec2-ssrf/",
       "title": "EC2 SSRF Walkthrough",
-      "summary": "Exploit SSRF on AWS EC2 to harvest credentials from the Instance Metadata Service (IMDS) and perform lateral movement within AWS environments.",
+      "summary": "CloudGoat EC2 SSRF: use a vulnerable application to read instance role credentials from IMDS, then follow the access they provide.",
       "url": "https://nithin0x.space/write-ups/cloudgoat/ec2-ssrf/",
       "platform": "CloudGoat",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 3
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 4
     },
     {
       "id": "/write-ups/pwned-labs/exfiltrate-secrets-via-amazon-sns-abuse/",
       "title": "Exfiltrate Secrets via Amazon SNS Abuse Walkthrough",
-      "summary": "Abuse AWS SNS subscriptions and Lambda to exfiltrate PII from RDS by weaponizing legitimate notification workflows.",
+      "summary": "Pwned Labs SNS Abuse: follow exposed AWS credentials through Secrets Manager and Lambda, then send RDS data to an email subscription.",
       "url": "https://nithin0x.space/write-ups/pwned-labs/exfiltrate-secrets-via-amazon-sns-abuse/",
       "platform": "Pwned Labs",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 8
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 7
     },
     {
       "id": "/write-ups/htb/forest-walkthrough/",
       "title": "Forest Walkthrough",
-      "summary": "HTB Forest: LDAP enumeration, AS-REP Roasting, BloodHound, Exchange Windows Permissions abuse, and DCSync to achieve Active Directory domain compromise.",
+      "summary": "HTB Forest: recover service-account credentials with AS-REP roasting, follow Exchange group permissions, and use DCSync to reach Domain Admin.",
       "url": "https://nithin0x.space/write-ups/htb/forest-walkthrough/",
       "platform": "Hack The Box",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 5
-    },
-    {
-      "id": "/blogs/http-deep-dive-blog/",
-      "title": "HTTP Deep Dive",
-      "summary": "A practical guide to HTTP for web security: URL structure, request/response cycle, HTTPS, headers, methods, CORS, caching, and REST API mapping.",
-      "url": "https://nithin0x.space/blogs/http-deep-dive-blog/",
-      "platform": "Research",
-      "kind": "Blog",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 17
     },
     {
       "id": "/write-ups/pwned-labs/intro-to-aws-iam-enumeration/",
       "title": "Intro to AWS IAM Enumeration Walkthrough",
-      "summary": "AWS IAM enumeration: identify permissions, enumerate roles and policies, and escalate privileges via trust relationships and Secrets Manager.",
+      "summary": "Pwned Labs IAM Enumeration: inspect dev01's policies, assume BackendDev, and retrieve database credentials from Secrets Manager.",
       "url": "https://nithin0x.space/write-ups/pwned-labs/intro-to-aws-iam-enumeration/",
       "platform": "Pwned Labs",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 4
     },
     {
       "id": "/write-ups/infinity-learning/keymaster---decoding-s3-secrets/",
       "title": "KeyMaster - Decoding S3 Secrets Walkthrough",
-      "summary": "Exploit AWS IAM permission boundaries and KMS misconfigurations to exfiltrate encrypted S3 data using SSE-C keys and privilege escalation.",
+      "summary": "Use iam:PutUserPolicy within a permissions boundary, recover an exposed SSE-C key, and read the encrypted S3 flag.",
       "url": "https://nithin0x.space/write-ups/infinity-learning/keymaster---decoding-s3-secrets/",
       "platform": "Infinity Learning",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 4
     },
     {
       "id": "/write-ups/infinity-learning/lambda-escalation/",
       "title": "Lambda Escalation Walkthrough",
-      "summary": "Exploit IAM misconfigurations and Lambda function permissions to escalate privileges and retrieve sensitive data in this AWS red team simulation.",
+      "summary": "Invoke a Lambda function as developer1 to retrieve data that the function's execution role can access.",
       "url": "https://nithin0x.space/write-ups/infinity-learning/lambda-escalation/",
       "platform": "Infinity Learning",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 3
     },
     {
       "id": "/write-ups/cloudgoat/lambda-privesc/",
       "title": "Lambda PrivEsc Walkthrough",
-      "summary": "Escalate privileges in AWS by abusing Lambda functions with excessive permissions and iam:PassRole to achieve full administrative access.",
+      "summary": "CloudGoat Lambda PrivEsc: assume a role with Lambda and iam:PassRole permissions, then use a function to grant administrator access.",
       "url": "https://nithin0x.space/write-ups/cloudgoat/lambda-privesc/",
       "platform": "CloudGoat",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 3
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 4
     },
     {
       "id": "/write-ups/hack-smarter/lumon-industries-walkthrough/",
       "title": "Lumon Industries Walkthrough",
-      "summary": "Hack Smarter Lumon Industries: NTLM coercion, LLMNR poisoning, ForceChangePassword, LAPS, LSA secrets, and DCC2 cracking for domain compromise.",
+      "summary": "Hack Smarter Lumon Industries: capture NTLM authentication, follow password-reset rights, recover a LAPS password, and crack cached credentials.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/lumon-industries-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 7
+    },
+    {
+      "id": "/write-ups/vulnlab/retro-walkthrough/",
+      "title": "Retro Walkthrough",
+      "summary": "Vulnlab Retro: enumerate SMB and domain users, abuse a pre-created computer account, and use AD CS ESC1 to reach Domain Admin.",
+      "url": "https://nithin0x.space/write-ups/vulnlab/retro-walkthrough/",
+      "platform": "Vulnlab",
+      "kind": "Write-up",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 3
     },
     {
       "id": "/write-ups/vulnlab/sendai-walkthrough/",
       "title": "Sendai Walkthrough",
-      "summary": "Vulnlab Sendai: network enumeration, password spraying, BloodHound, AD CS abuse, and certificate-based authentication to compromise Active Directory.",
+      "summary": "Vulnlab Sendai: follow delegated group permissions, recover gMSA credentials, and turn an ESC4 template into an ESC1 attack path.",
       "url": "https://nithin0x.space/write-ups/vulnlab/sendai-walkthrough/",
       "platform": "Vulnlab",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 8
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 7
     },
     {
       "id": "/write-ups/hack-smarter/sharethepain-walkthrough/",
       "title": "ShareThePain Walkthrough",
-      "summary": "Hack Smarter ShareThePain: NTLM coercion, BloodHound analysis, and SeImpersonatePrivilege abuse to achieve full Active Directory domain compromise.",
+      "summary": "Hack Smarter ShareThePain: capture NTLM authentication through a writable share, take over an account, and abuse SeImpersonatePrivilege.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/sharethepain-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 5
     },
     {
       "id": "/write-ups/cloudgoat/sns-secrets-walkthrough/",
       "title": "SNS Secrets Walkthrough",
-      "summary": "Enumerate and exploit misconfigured AWS SNS and API Gateway services to retrieve secrets via topic subscription abuse and leaked API keys.",
+      "summary": "CloudGoat SNS Secrets: subscribe to a topic, recover an API Gateway key, and use it to retrieve the lab's user data.",
       "url": "https://nithin0x.space/write-ups/cloudgoat/sns-secrets-walkthrough/",
       "platform": "CloudGoat",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 5
     },
     {
       "id": "/write-ups/hack-smarter/stellarcomms-walkthrough/",
       "title": "StellarComms Walkthrough",
-      "summary": "Hack Smarter StellarComms: DACL abuse, Firefox credential theft, GMSA password abuse, and DCSync to escalate from low-privileged user to Domain Admin.",
+      "summary": "Hack Smarter StellarComms: follow DACL permissions, recover Firefox credentials, read a gMSA password, and use DCSync.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/stellarcomms-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 7
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 6
     },
     {
       "id": "/write-ups/hack-smarter/sysco-walkthrough/",
       "title": "Sysco Walkthrough",
-      "summary": "Hack Smarter Sysco: external pentest against Active Directory covering initial access, enumeration, lateral movement, privilege escalation, and AV evasion.",
+      "summary": "Hack Smarter Sysco: start without credentials, use AS-REP roasting and credential reuse, then abuse control of a Group Policy Object.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/sysco-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 8
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 7
     },
     {
       "id": "/write-ups/infinity-learning/trust-me-writeup/",
       "title": "Trust Me Walkthrough",
-      "summary": "Escalate AWS IAM privileges through misconfigured role trust relationships to access S3 data and retrieve flags via role assumption.",
+      "summary": "Assume DBAdmin as Backend_Developer, then use the role's S3 permissions to retrieve Flag.txt.",
       "url": "https://nithin0x.space/write-ups/infinity-learning/trust-me-writeup/",
       "platform": "Infinity Learning",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 2
     },
     {
       "id": "/write-ups/pwned-labs/exploit-weak-bucket-policies-for-privileged-access/",
       "title": "Weak Bucket Policies for Privileged Access Walkthrough",
-      "summary": "Exploit overly permissive S3 bucket policies to retrieve credentials from password-protected files and gain unauthorized access to web applications.",
+      "summary": "Pwned Labs Weak Bucket Policies: download exposed S3 files, crack a spreadsheet password, and use the recovered CRM credentials.",
       "url": "https://nithin0x.space/write-ups/pwned-labs/exploit-weak-bucket-policies-for-privileged-access/",
       "platform": "Pwned Labs",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
+      "updatedAt": "2026-11-09T19:45:50.000Z",
       "readingMinutes": 3
     },
     {
       "id": "/write-ups/hack-smarter/welcome-walkthrough/",
       "title": "Welcome Walkthrough",
-      "summary": "Hack Smarter Welcome: phished credentials to domain compromise via password spraying, BloodHound analysis, and AD CS abuse.",
+      "summary": "Hack Smarter Welcome: start with phished credentials, inspect SMB files, crack a PDF, and use AD CS to reach Domain Admin.",
       "url": "https://nithin0x.space/write-ups/hack-smarter/welcome-walkthrough/",
       "platform": "Hack Smarter",
       "kind": "Write-up",
-      "updatedAt": "2026-07-12T16:38:21.000Z",
-      "readingMinutes": 8
-    },
-    {
-      "id": "/write-ups/vulnlab/retro-walkthrough/",
-      "title": "Retro Walkthrough",
-      "summary": "Step-by-step guide for Vulnlab's Retro [Easy] lab: SMB enumeration, RID cycling, pre-created computer account abuse, and AD CS ESC1 escalation to Domain Admin.",
-      "url": "https://nithin0x.space/write-ups/vulnlab/retro-walkthrough/",
-      "platform": "Vulnlab",
-      "kind": "Write-up",
-      "updatedAt": "2026-03-15T14:16:22.000Z",
-      "readingMinutes": 3
+      "updatedAt": "2026-11-09T19:45:50.000Z",
+      "readingMinutes": 6
     }
   ]
 }

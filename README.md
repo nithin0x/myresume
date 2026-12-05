@@ -1,6 +1,6 @@
 # Nithin Kumar M - Portfolio
 
-Personal portfolio and résumé, built with Next.js, TypeScript, and Tailwind CSS.
+Personal portfolio and résumé, built with Next.js, TypeScript, and CSS.
 
 [Portfolio](https://portfolio.nithin0x.space/) · [Blog](https://nithin0x.space)
 
