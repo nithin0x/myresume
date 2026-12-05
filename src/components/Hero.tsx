@@ -12,6 +12,7 @@ export default function Hero() {
           width={800}
           height={602}
           preload
+          fetchPriority="high"
           className="hero-portrait"
         />
         <div className="hero-copy">
