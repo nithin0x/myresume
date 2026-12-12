@@ -114,26 +114,22 @@ export default function Skills() {
               <button
                 type="button"
                 aria-pressed={activeCategory === 'all'}
-                aria-label={`All domains, ${totalSkills} skills`}
                 onClick={() => setActiveCategory('all')}
               >
                 All domains{' '}
-                <span aria-hidden="true">
-                  {totalSkills}
-                </span>
+                <span>{totalSkills}</span>
+                <span className="sr-only"> skills</span>
               </button>
               {skillCategories.map((category) => (
                 <button
                   key={category.id}
                   type="button"
                   aria-pressed={activeCategory === category.id}
-                  aria-label={`${category.shortTitle}, ${category.skills.length} ${category.skills.length === 1 ? 'skill' : 'skills'}`}
                   onClick={() => setActiveCategory(category.id)}
                 >
                   {category.shortTitle}{' '}
-                  <span aria-hidden="true">
-                    {category.skills.length}
-                  </span>
+                  <span>{category.skills.length}</span>
+                  <span className="sr-only"> {category.skills.length === 1 ? 'skill' : 'skills'}</span>
                 </button>
               ))}
             </div>

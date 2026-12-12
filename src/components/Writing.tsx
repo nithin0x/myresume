@@ -20,23 +20,20 @@ type ViewMode = 'grid' | 'list'
 const GRID_STEP = 6
 const LIST_STEP = 10
 
-const kindOptions: { value: KindFilter; label: string; ariaTitle: string; count: number }[] = [
+const kindOptions: { value: KindFilter; label: string; count: number }[] = [
   {
     value: 'All',
     label: 'All',
-    ariaTitle: 'All articles',
     count: blog.items.length,
   },
   {
     value: 'Blog',
     label: 'Research',
-    ariaTitle: 'Research articles',
     count: blog.items.filter((post) => post.kind === 'Blog').length,
   },
   {
     value: 'Write-up',
     label: 'Lab write-ups',
-    ariaTitle: 'Lab write-ups',
     count: blog.items.filter((post) => post.kind === 'Write-up').length,
   },
 ]
@@ -132,7 +129,6 @@ export default function Writing() {
                   key={option.value}
                   type="button"
                   aria-pressed={kind === option.value}
-                  aria-label={`${option.ariaTitle}, ${option.count} ${option.count === 1 ? 'item' : 'items'}`}
                   onClick={() => {
                     setKind(option.value)
                     setPlatform('All')
@@ -140,9 +136,8 @@ export default function Writing() {
                   }}
                 >
                   {option.label}{' '}
-                  <span className="tab-count" aria-hidden="true">
-                    {option.count}
-                  </span>
+                  <span className="tab-count">{option.count}</span>
+                  <span className="sr-only"> {option.count === 1 ? 'item' : 'items'}</span>
                 </button>
               ))}
             </div>
