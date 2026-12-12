@@ -312,7 +312,7 @@ export default function PageTools() {
       {
         id: 'cmd-action-resume',
         group: 'actions',
-        label: 'Download résumé (PDF)',
+        label: 'Download Resume (PDF)',
         meta: 'PDF',
         terms: 'download resume cv pdf document',
         icon: 'download',
@@ -645,7 +645,7 @@ export default function PageTools() {
               className="btn btn-secondary header-resume-btn"
             >
               <Download aria-hidden="true" />
-              <span>Résumé</span>
+              <span>Resume</span>
             </a>
           </div>
         </div>
@@ -781,7 +781,7 @@ export default function PageTools() {
                         target={isExternal ? '_blank' : undefined}
                         rel={isExternal ? 'noopener noreferrer' : undefined}
                         className={optionClass}
-                        onMouseEnter={() => setActiveIndex(index)}
+                        onPointerMove={() => setActiveIndex(index)}
                         onClick={(event) => handleOptionLinkClick(event, item)}
                       >
                         {content}
@@ -800,7 +800,7 @@ export default function PageTools() {
                       aria-selected={isActive}
                       tabIndex={-1}
                       className={optionClass}
-                      onMouseEnter={() => setActiveIndex(index)}
+                      onPointerMove={() => setActiveIndex(index)}
                       onClick={() => executeItem(item)}
                     >
                       {content}
@@ -818,10 +818,6 @@ export default function PageTools() {
           <kbd>Esc</kbd> to close
         </p>
       </dialog>
-
-      <noscript>
-        <style>{`.theme-toggle,.copy-email-wrap,.page-breadcrumb{display:none}`}</style>
-      </noscript>
     </>
   )
 }

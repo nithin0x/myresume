@@ -27,7 +27,6 @@ export const profile = {
   location: 'Gudalur, Tamil Nadu, India',
   shortLocation: 'Gudalur, IN (IST)',
   employer: 'TiQHUB, LLC',
-  currentStudy: 'Microsoft SC-500',
   title: 'Nithin Kumar M | Purple Teamer & Cybersecurity Analyst',
   description: 'Nithin Kumar M, purple teamer and cybersecurity analyst. AI, web, API and cloud security testing, incident response, vendor risk, and security automation.',
   headline: 'I lead penetration testing and help teams validate their defenses.',

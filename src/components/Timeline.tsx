@@ -2,12 +2,19 @@
 
 import { useState } from 'react'
 import { ChevronDown, GraduationCap } from 'lucide-react'
-import { experience } from '@/data/experience'
-import SectionHeading from './SectionHeading'
+import { experience, type TimelineBullet } from '@/data/experience'
 
 const workItems = experience.filter((item) => item.type === 'work')
 const educationItems = experience.filter((item) => item.type === 'education')
 const INITIAL_BULLET_COUNT = 5
+
+function Responsibilities({ bullets }: { bullets: TimelineBullet[] }) {
+  return bullets.map(({ lead, text }) => (
+    <li key={lead}>
+      <strong>{lead}</strong> {text}
+    </li>
+  ))
+}
 
 export default function Timeline() {
   const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({})
@@ -19,16 +26,7 @@ export default function Timeline() {
   return (
     <section id="experience" className="section experience-section" aria-labelledby="experience-heading">
       <div className="page-shell section-split">
-        <div className="section-rail">
-          <SectionHeading
-            id="experience-heading"
-            eyebrow="02 / EXPERIENCE"
-            intro="Leading penetration testing, cloud hardening, incident response, and compliance delivery."
-          >
-            Experience &amp; Education
-          </SectionHeading>
-        </div>
-
+        <h2 id="experience-heading">Experience &amp; education</h2>
         <div className="experience-content">
           <ol className="experience-list">
             {workItems.map((item, index) => {
@@ -45,48 +43,24 @@ export default function Timeline() {
                   className="experience-item"
                   data-current={item.current ? 'true' : undefined}
                 >
-                  <div className="experience-header">
-                    <span className="experience-date">{item.date}</span>
-                    {item.current && (
-                      <span className="current-pill">
-                        <span className="status-dot" aria-hidden="true" />
-                        <span>Current</span>
-                      </span>
-                    )}
-                  </div>
+                  <p className="experience-header">{item.date}</p>
 
                   <h3>{item.title}</h3>
                   <p className="experience-org">{item.org}</p>
 
                   {primaryBullets.length > 0 && (
                     <ul className="experience-bullets">
-                      {primaryBullets.map((bullet) => (
-                        <li key={bullet.lead}>
-                          <strong>{bullet.lead}</strong> {bullet.text}
-                        </li>
-                      ))}
+                      <Responsibilities bullets={primaryBullets} />
                     </ul>
                   )}
 
                   {extraBullets.length > 0 && (
                     <>
-                      <ul
-                        id={extraListId}
-                        className="experience-bullets experience-bullets-extra"
-                        hidden={!isExpanded}
-                      >
-                        {extraBullets.map((bullet) => (
-                          <li key={bullet.lead}>
-                            <strong>{bullet.lead}</strong> {bullet.text}
-                          </li>
-                        ))}
-                      </ul>
                       <button
                         type="button"
                         className="experience-toggle"
                         aria-expanded={isExpanded}
                         aria-controls={extraListId}
-                        data-expanded={isExpanded ? 'true' : undefined}
                         onClick={() => toggleRole(roleKey)}
                       >
                         <span>
@@ -96,6 +70,13 @@ export default function Timeline() {
                         </span>
                         <ChevronDown aria-hidden="true" />
                       </button>
+                      <ul
+                        id={extraListId}
+                        className="experience-bullets experience-bullets-extra"
+                        hidden={!isExpanded}
+                      >
+                        <Responsibilities bullets={extraBullets} />
+                      </ul>
                     </>
                   )}
                 </li>
@@ -113,7 +94,7 @@ export default function Timeline() {
                 <li key={`${item.title}-${item.date}`} className="education-card">
                   <div className="education-card-top">
                     <span className="education-date">{item.date}</span>
-                    {item.duration && <span className="gpa-pill">{item.duration}</span>}
+                    {item.duration && <span className="gpa">{item.duration}</span>}
                   </div>
                   <h4>{item.title}</h4>
                   <p className="education-org">{item.org}</p>
@@ -121,10 +102,6 @@ export default function Timeline() {
               ))}
             </ol>
           </div>
-
-          <noscript>
-            <style>{`.experience-bullets-extra { display: grid !important; } .experience-toggle { display: none !important; }`}</style>
-          </noscript>
         </div>
       </div>
     </section>

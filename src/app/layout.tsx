@@ -35,6 +35,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <noscript>
+          <style>{`
+            .rail-search, .nav-mobile-actions, .page-header, .experience-toggle, .copy-email-wrap,
+            .skills-toolbar, .library-status, .library-toolbar, .writing-header-actions,
+            .library-more-actions { display: none !important; }
+            .experience-bullets-extra { display: block; }
+            html { scroll-padding-top: 0; }
+            @media screen and (max-width: 1199px) {
+              .site-nav { position: static; }
+              .nav-inner { flex-direction: column; height: auto; align-items: start; padding-block: 8px; }
+              .desktop-links { display: flex; flex-wrap: wrap; }
+              .nav-link { padding-inline: 6px; min-height: 36px; }
+              .nav-link svg, .nav-badge { display: none; }
+            }
+          `}</style>
+        </noscript>
         {children}
       </body>
     </html>

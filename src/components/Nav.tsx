@@ -1,18 +1,12 @@
 'use client'
 
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 import {
-  ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Briefcase,
   BriefcaseBusiness,
-  Code2,
   Download,
-  ExternalLink,
   FolderCode,
-  Globe,
   House,
   type LucideIcon,
   Mail,
@@ -39,12 +33,6 @@ const navIcons: Record<NavIconKey, LucideIcon> = {
   contact: Mail,
 }
 
-const socialIcons: Record<string, LucideIcon> = {
-  GitHub: Code2,
-  LinkedIn: Briefcase,
-  Blog: Globe,
-}
-
 const navBadges: Partial<Record<string, number>> = {
   '#certifications': certifications.length,
   '#writing': blogPosts.items.length,
@@ -58,7 +46,7 @@ type NavProps = {
 
 export default function Nav({ themeButton, onSearch, onSectionChange }: NavProps) {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(navigation[0]?.href ?? '#hero')
+  const [active, setActive] = useState<string>()
   const navRef = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
@@ -150,6 +138,14 @@ export default function Nav({ themeButton, onSearch, onSectionChange }: NavProps
     onSearch()
   }
 
+  const socialLinks = socials.map(({ label, href }) => (
+    <a key={href} href={href} className="social-link" target="_blank" rel="noopener noreferrer">
+      {label}
+      <ArrowUpRight aria-hidden="true" />
+      <span className="sr-only"> (opens in new tab)</span>
+    </a>
+  ))
+
   const sectionLinks = navigation.map((item) => {
     const Icon = navIcons[item.icon]
     const badge = navBadges[item.href]
@@ -173,149 +169,68 @@ export default function Nav({ themeButton, onSearch, onSectionChange }: NavProps
   })
 
   return (
-    <>
-      <nav ref={navRef} className="site-nav" aria-label="Primary">
-        <div className="nav-inner">
-          <a
-            href="#hero"
-            className="wordmark"
-            aria-label={`${profile.handle}.space, back to top`}
-            onClick={(e) => goTo(e, '#hero')}
-          >
-            <Brand />
-          </a>
+    <nav ref={navRef} className="site-nav" aria-label="Primary">
+      <div className="nav-inner">
+        <a
+          href="#hero"
+          className="wordmark"
+          aria-label={`${profile.handle}.space, back to top`}
+          onClick={(e) => goTo(e, '#hero')}
+        >
+          <Brand />
+        </a>
 
+        <button
+          type="button"
+          className="rail-search"
+          onClick={openSearch}
+          aria-keyshortcuts="Meta+K Control+K /"
+        >
+          <Search aria-hidden="true" />
+          <span>Search &amp; jump</span>
+          <kbd aria-hidden="true">/</kbd>
+        </button>
+
+        <div className="desktop-links">{sectionLinks}</div>
+
+        <div className="nav-footer">{socialLinks}</div>
+
+        <div className="nav-mobile-actions">
           <button
             type="button"
-            className="rail-search"
+            className="icon-button"
             onClick={openSearch}
+            aria-label="Open command palette"
             aria-keyshortcuts="Meta+K Control+K /"
           >
             <Search aria-hidden="true" />
-            <span>Search &amp; jump</span>
-            <kbd aria-hidden="true">/</kbd>
           </button>
-
-          <div className="desktop-links">
-            <p className="nav-caption">Explore</p>
-            {sectionLinks}
-          </div>
-
-          <div className="nav-footer">
-            <div className="nav-person">
-              <span className="nav-avatar-frame">
-                <Image
-                  src="/nithin-kumar-portrait.webp"
-                  width={36}
-                  height={36}
-                  alt=""
-                  className="nav-avatar"
-                  unoptimized
-                />
-              </span>
-              <span className="nav-person-meta">
-                <strong>{profile.name}</strong>
-                <small>
-                  <span className="status-dot" aria-hidden="true" />
-                  {profile.specialty}
-                </small>
-              </span>
-            </div>
-
-            <div className="nav-social-row">
-              {socials.map((social) => {
-                const SocialIcon = socialIcons[social.label] ?? ExternalLink
-                return (
-                  <a
-                    key={social.href}
-                    href={social.href}
-                    className="nav-social-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={`${social.label} (${social.handle})`}
-                  >
-                    <SocialIcon aria-hidden="true" />
-                    <span className="sr-only">{social.label} (opens in new tab)</span>
-                  </a>
-                )
-              })}
-            </div>
-
-            <a
-              href="#contact"
-              className="btn btn-primary nav-cta"
-              onClick={(e) => goTo(e, '#contact')}
-            >
-              <span>Get in touch</span>
-              <ArrowRight aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="nav-mobile-actions">
-            <button
-              type="button"
-              className="icon-button"
-              onClick={openSearch}
-              aria-label="Open command palette"
-              aria-keyshortcuts="Meta+K Control+K /"
-            >
-              <Search aria-hidden="true" />
-            </button>
-            {themeButton}
-            <button
-              ref={menuButton}
-              id="mobile-menu-btn"
-              type="button"
-              className="icon-button menu-toggle"
-              onClick={() => setOpen((prev) => !prev)}
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-            >
-              {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            </button>
-          </div>
+          {themeButton}
+          <button
+            ref={menuButton}
+            id="mobile-menu-btn"
+            type="button"
+            className="icon-button menu-toggle"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
+      </div>
 
-        <div ref={mobileMenuRef} id="mobile-menu" className="mobile-menu" hidden={!open}>
-          <div className="mobile-menu-links">{sectionLinks}</div>
+      <div ref={mobileMenuRef} id="mobile-menu" className="mobile-menu" hidden={!open}>
+        <div className="mobile-menu-links">{sectionLinks}</div>
 
-          <div className="mobile-menu-socials">
-            {socials.map((social) => {
-              const SocialIcon = socialIcons[social.label] ?? ExternalLink
-              return (
-                <a
-                  key={social.href}
-                  href={social.href}
-                  className="mobile-social-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <SocialIcon aria-hidden="true" />
-                  <span>{social.label}</span>
-                  <ArrowUpRight className="mobile-social-arrow" aria-hidden="true" />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-              )
-            })}
-          </div>
+        <div className="mobile-menu-socials">{socialLinks}</div>
 
-          <a href={profile.resumeUrl} download className="btn btn-primary mobile-menu-cta">
-            <Download aria-hidden="true" />
-            <span>Download résumé</span>
-          </a>
-        </div>
-      </nav>
-      <noscript>
-        <style>{`.rail-search { display: none; }
-          @media (max-width: 1199px) {
-            .nav-mobile-actions, .nav-caption { display: none; }
-            .desktop-links { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
-            .nav-inner { flex-wrap: wrap; height: auto; }
-            .site-nav { position: static; }
-            html { scroll-padding-top: 0; }
-          }`}</style>
-      </noscript>
-    </>
+        <a href={profile.resumeUrl} download className="btn btn-primary mobile-menu-cta">
+          <Download aria-hidden="true" />
+          <span>Download resume</span>
+        </a>
+      </div>
+    </nav>
   )
 }

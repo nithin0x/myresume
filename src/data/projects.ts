@@ -3,7 +3,7 @@ export type ProjectIconKey = 'terminal' | 'cloud' | 'shield'
 export type Project = {
   title: string
   category: string
-  access: 'Internal · Production' | 'Open Source · GitHub' | 'Private Lab'
+  access: 'Internal · In production' | 'Open Source · GitHub' | 'Private lab'
   icon: ProjectIconKey
   href: string | null
   description: string
@@ -12,30 +12,30 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'Azure cloud security projects',
+    title: 'Azure security labs',
     category: 'Cloud security',
     access: 'Open Source · GitHub',
     icon: 'cloud',
     href: 'https://github.com/nithin0x/AzureCloudSecurityProjects',
-    description: 'Azure lab projects covering identity, network security, monitoring, and secure delivery pipelines. The work is mapped to Microsoft Cloud Security Benchmark, CIS, NIST, and ISO 27001 guidance.',
+    description: 'I use Bicep to explore identity, network security, monitoring, and secure delivery in Azure. I map the labs to the Microsoft Cloud Security Benchmark and other standards.',
     stack: ['Azure', 'Bicep', 'MCSB', 'CIS', 'NIST', 'ISO 27001'],
   },
   {
-    title: 'Microsoft 365 & Windows automation',
+    title: 'Microsoft 365 & Windows',
     category: 'Security automation',
-    access: 'Internal · Production',
+    access: 'Internal · In production',
     icon: 'terminal',
     href: null,
-    description: 'Custom tools and scripts that save time on Microsoft 365 and Windows security and administration. I integrate open-source tooling to fit organizational requirements and test changes before production use.',
+    description: 'I write PowerShell scripts to automate security checks and routine administration. I integrate open-source tools and test changes before they reach production.',
     stack: ['PowerShell', 'Microsoft 365', 'Windows', 'Open-source'],
   },
   {
-    title: 'Home attack & defense lab',
+    title: 'Home security lab',
     category: 'Security research',
-    access: 'Private Lab',
+    access: 'Private lab',
     icon: 'shield',
     href: null,
-    description: 'My lab for reproducing Active Directory attack paths and privilege escalation in Azure and AWS. I test web applications and APIs, then check defensive configurations against the same attacks.',
+    description: 'I reproduce privilege escalation in Azure and AWS, trace Active Directory attack paths, and test web applications and APIs. I replay the attacks to check the defenses.',
     stack: ['Active Directory', 'Azure', 'AWS', 'Web & API'],
   },
 ]

@@ -1,70 +1,26 @@
-import { ArrowUpRight, BadgeCheck } from 'lucide-react'
-import { certifications, profile } from '@/data/profile'
-import SectionHeading from './SectionHeading'
+import { ArrowUpRight } from 'lucide-react'
+import { certifications } from '@/data/profile'
 
 export default function Certifications() {
   return (
-    <section
-      id="certifications"
-      className="section certifications-section"
-      aria-labelledby="certifications-heading"
-    >
+    <section id="certifications" className="section" aria-labelledby="certifications-heading">
       <div className="page-shell section-split">
-        <div className="section-rail">
-          <SectionHeading
-            id="certifications-heading"
-            eyebrow="05 / CERTIFICATIONS"
-            intro="Hands-on offensive, web exploitation, and cloud administration credentials."
-          >
-            Certifications
-          </SectionHeading>
-          <p className="cert-progress-note">
-            <span className="status-dot" aria-hidden="true" />
-            <span>
-              In progress · <strong>{profile.currentStudy}</strong>
-            </span>
-          </p>
-        </div>
-
-        <ul className="credential-grid">
+        <h2 id="certifications-heading">Certifications</h2>
+        <ul className="credentials">
           {certifications.map((cert) => (
-            <li key={cert.name} id={`credential-${cert.shortCode}`} className="credential-card" data-domain={cert.domain}>
-              <div className="credential-top">
-                <span className="cert-code-pill" data-domain={cert.domain}>
-                  {cert.shortCode}
-                </span>
-                <span className="cert-year">{cert.year}</span>
+            <li key={cert.shortCode} id={`credential-${cert.shortCode}`}>
+              <span className="cert-code">{cert.shortCode}</span>
+              <div>
+                <h3>{cert.name.replace(` (${cert.shortCode})`, '')}</h3>
+                <p>{cert.issuer}{cert.expires && ` · Expires ${cert.expires}`}</p>
               </div>
-
-              <h3 className="credential-name">{cert.name}</h3>
-              <p className="credential-issuer">
-                {cert.issuer}
-                {cert.expires ? ` · Expires ${cert.expires}` : ''}
-              </p>
-
-              <div className="credential-footer">
-                {cert.href ? (
-                  <a
-                    href={cert.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="credential-verify"
-                  >
-                    <BadgeCheck aria-hidden="true" />
-                    <span>Verify credential</span>
-                    <ArrowUpRight aria-hidden="true" />
-                    <span className="sr-only">
-                      {' '}
-                      for {cert.name} (opens in new tab)
-                    </span>
-                  </a>
-                ) : (
-                  <span className="credential-completed">
-                    <BadgeCheck aria-hidden="true" />
-                    <span>Completed · {cert.year}</span>
-                  </span>
-                )}
-              </div>
+              <span className="cert-date">{cert.year}</span>
+              {cert.href && (
+                <a href={cert.href} target="_blank" rel="noopener noreferrer" className="text-link">
+                  Verify <ArrowUpRight aria-hidden="true" />
+                  <span className="sr-only"> {cert.name} (opens in new tab)</span>
+                </a>
+              )}
             </li>
           ))}
         </ul>

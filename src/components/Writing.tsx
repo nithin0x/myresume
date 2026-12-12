@@ -3,17 +3,13 @@
 import { useMemo, useState } from 'react'
 import {
   ArrowDown,
-  ArrowUpDown,
   ArrowUpRight,
   ChevronDown,
-  Clock,
-  Layers,
   LayoutGrid,
   List,
   Search,
   X,
 } from 'lucide-react'
-import SectionHeading from './SectionHeading'
 import blog from '@/data/blog-posts.json'
 import { profile } from '@/data/profile'
 
@@ -128,14 +124,7 @@ export default function Writing() {
     <section id="writing" className="section writing-section" aria-labelledby="writing-heading">
       <div className="page-shell">
         <div className="section-title-row">
-          <SectionHeading
-            id="writing-heading"
-            eyebrow="06 / WRITING"
-            intro="Security research and lab walkthroughs from nithin0x.space."
-          >
-            Writing &amp; Lab Notes
-          </SectionHeading>
-
+          <h2 id="writing-heading">Writing &amp; lab notes</h2>
           <div className="writing-header-actions">
             <div className="filter-tabs" role="group" aria-label="Filter by content type">
               {kindOptions.map((option) => (
@@ -181,82 +170,77 @@ export default function Writing() {
           </div>
         </div>
 
-        <div className="writing-controls">
-          <div className="library-toolbar">
-            <div className="search-field library-search">
-              <label htmlFor="writing-search-input" className="sr-only">
-                Search articles and lab write-ups
-              </label>
-              <Search aria-hidden="true" />
-              <input
-                id="writing-search-input"
-                type="search"
-                name="writing-search"
-                value={query}
-                placeholder="Search topics, tools, or labs…"
-                aria-label="Search articles and lab write-ups"
-                onChange={(event) => {
-                  setQuery(event.target.value)
+        <div className="library-toolbar">
+          <div className="search-field library-search">
+            <label htmlFor="writing-search-input" className="sr-only">
+              Search articles and lab write-ups
+            </label>
+            <Search aria-hidden="true" />
+            <input
+              id="writing-search-input"
+              type="search"
+              name="writing-search"
+              value={query}
+              placeholder="Search topics, tools, or labs…"
+              onChange={(event) => {
+                setQuery(event.target.value)
+                setLimit(pageStep)
+              }}
+            />
+            {query && (
+              <button
+                type="button"
+                className="input-clear-btn"
+                onClick={() => {
+                  setQuery('')
+                  document.getElementById('writing-search-input')?.focus()
                   setLimit(pageStep)
                 }}
-              />
-              {query && (
-                <button
-                  type="button"
-                  className="input-clear-btn"
-                  onClick={() => {
-                    setQuery('')
-                    document.getElementById('writing-search-input')?.focus()
-                    setLimit(pageStep)
-                  }}
-                  aria-label="Clear article search"
-                >
-                  <X aria-hidden="true" />
-                </button>
-              )}
-            </div>
-
-            <div className="sort-select-wrap">
-              <label htmlFor="writing-platform" className="sr-only">Filter by lab platform</label>
-              <Layers className="sort-icon" aria-hidden="true" />
-              <select
-                id="writing-platform"
-                value={platform}
-                disabled={kind === 'Blog'}
-                onChange={(event) => {
-                  const next = event.target.value
-                  setPlatform(next)
-                  setLimit(pageStep)
-                }}
+                aria-label="Clear article search"
               >
-                <option value="All">All platforms</option>
-                {platformOptions.map(({ name, count }) => (
-                  <option key={name} value={name}>{name} ({count})</option>
-                ))}
-              </select>
-              <ChevronDown className="select-chevron" aria-hidden="true" />
-            </div>
+                <X aria-hidden="true" />
+              </button>
+            )}
+          </div>
 
-            <div className="sort-select-wrap">
-              <label htmlFor="writing-sort" className="sr-only">
-                Sort articles
-              </label>
-              <ArrowUpDown className="sort-icon" aria-hidden="true" />
-              <select
-                id="writing-sort"
-                name="writing-sort"
-                value={sort}
-                onChange={(event) => {
-                  setSort(event.target.value as SortOption)
-                  setLimit(pageStep)
-                }}
-              >
-                <option value="updated">Newest first</option>
-                <option value="title">Title A–Z</option>
-                <option value="shortest">Shortest read</option>
-              </select>
-              <ChevronDown className="select-chevron" aria-hidden="true" />
-            </div>
+          <div className="sort-select-wrap">
+            <label htmlFor="writing-platform" className="sr-only">Filter by lab platform</label>
+            <select
+              id="writing-platform"
+              value={platform}
+              disabled={kind === 'Blog'}
+              onChange={(event) => {
+                const next = event.target.value
+                setPlatform(next)
+                setLimit(pageStep)
+              }}
+            >
+              <option value="All">All platforms</option>
+              {platformOptions.map(({ name, count }) => (
+                <option key={name} value={name}>{name} ({count})</option>
+              ))}
+            </select>
+            <ChevronDown className="select-chevron" aria-hidden="true" />
+          </div>
+
+          <div className="sort-select-wrap">
+            <label htmlFor="writing-sort" className="sr-only">
+              Sort articles
+            </label>
+            <select
+              id="writing-sort"
+              name="writing-sort"
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value as SortOption)
+                setLimit(pageStep)
+              }}
+            >
+              <option value="updated">Newest first</option>
+              <option value="title">Title A–Z</option>
+              <option value="shortest">Shortest read</option>
+            </select>
+            <ChevronDown className="select-chevron" aria-hidden="true" />
           </div>
         </div>
 
@@ -276,40 +260,21 @@ export default function Writing() {
             {visible.map((post) => {
               const isResearch = post.kind === 'Blog'
               return (
-                <article
-                  key={post.id}
-                  className="writing-card"
-                  data-kind={isResearch ? 'research' : 'writeup'}
-                  data-platform={post.platform}
-                >
-                  <div className="writing-card-top">
-                    <span className="platform-label">
-                      <span className="platform-dot" aria-hidden="true" />
-                      {isResearch && post.platform === 'Research' ? 'nithin0x.space' : post.platform}
-                    </span>{' '}
-                    <span className={isResearch ? 'content-kind content-kind-research' : 'content-kind'}>
-                      {isResearch ? 'Research' : 'Lab write-up'}
-                    </span>
-                  </div>
-                  <h3 className="writing-card-title">
+                <article key={post.id} className="writing-entry">
+                  <span className="writing-source">
+                    {isResearch ? 'Research' : post.platform}
+                  </span>
+                  <h3 className="writing-title">
                     <a href={post.url} target="_blank" rel="noopener noreferrer">
                       {post.title}
-                      <ArrowUpRight className="writing-card-arrow" aria-hidden="true" />
+                      <ArrowUpRight className="writing-arrow" aria-hidden="true" />
                       <span className="sr-only"> (opens in new tab)</span>
                     </a>
                   </h3>
                   <p className="writing-summary">{post.summary}</p>
-                  <div className="writing-card-footer">
-                    <span className="writing-meta-item">
-                      <Clock aria-hidden="true" />
-                      {post.readingMinutes} min read
-                    </span>{' '}
-                    <span className="writing-meta-sep" aria-hidden="true">
-                      ·
-                    </span>{' '}
-                    <time className="writing-meta-item" dateTime={post.updatedAt}>
-                      {formatDate(post.updatedAt)}
-                    </time>
+                  <div className="writing-meta">
+                    <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+                    <span>{post.readingMinutes} min read</span>
                   </div>
                 </article>
               )
@@ -336,7 +301,7 @@ export default function Writing() {
                   onClick={() => {
                     setLimit(limit + pageStep)
                     requestAnimationFrame(() => {
-                      document.querySelectorAll<HTMLAnchorElement>('.writing-card-title a')[visible.length]?.focus()
+                      document.querySelectorAll<HTMLAnchorElement>('.writing-title a')[visible.length]?.focus()
                     })
                   }}
                 >
@@ -350,24 +315,12 @@ export default function Writing() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Browse full archive on nithin0x.space
+              All write-ups on nithin0x.space
               <ArrowUpRight aria-hidden="true" />
               <span className="sr-only"> (opens in new tab)</span>
             </a>
           </div>
         )}
-
-        <noscript>
-          <style>{`.writing-controls,.writing-header-actions,.library-more,.library-status{display:none}`}</style>
-          <p className="nojs-note">
-            Browse all {blog.items.length} articles on{' '}
-            <a href={`${profile.blog}/write-ups/`} target="_blank" rel="noopener noreferrer">
-              nithin0x.space
-              <span className="sr-only"> (opens in new tab)</span>
-            </a>
-            .
-          </p>
-        </noscript>
       </div>
     </section>
   )
