@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { profile, socials } from '@/data/profile'
 import { experience } from '@/data/experience'
-import Nav from '@/components/Nav'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
 import Projects from '@/components/Projects'
@@ -48,16 +47,15 @@ const structuredData = {
 export default function Home() {
   return (
     <>
-      <Nav />
+      <PageTools />
       <main id="main" tabIndex={-1}>
-        <PageTools />
         <Hero />
-        <Writing />
         <About />
         <Timeline />
         <Projects />
         <Skills />
         <Certifications />
+        <Writing />
         <Contact />
       </main>
       <Footer />

@@ -1,10 +1,15 @@
-import Image from 'next/image'
+type BrandProps = {
+  compact?: boolean
+}
 
-export default function Brand() {
+export default function Brand({ compact = false }: BrandProps) {
   return (
-    <>
-      <Image className="brand-logo brand-logo-dark" src="/logo.svg" alt="nithin0x.space" width={370} height={60} unoptimized />
-      <Image className="brand-logo brand-logo-light" src="/logo-light.svg" alt="nithin0x.space" width={370} height={60} unoptimized />
-    </>
+    <span className={compact ? 'brand-mark brand-mark-compact' : 'brand-mark'} aria-hidden="true">
+      <span className="brand-prompt">&gt;</span>
+      <span className="brand-name">nithin</span>
+      <span className="brand-hex">0x</span>
+      <span className="brand-tld">.space</span>
+      <span className="brand-cursor" />
+    </span>
   )
 }

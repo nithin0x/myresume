@@ -1,12 +1,20 @@
-type Category = {
+import type { DomainTone } from './profile'
+
+export type SkillCategory = {
+  id: string
   title: string
+  shortTitle: string
+  domain: DomainTone
   description: string
   skills: string[]
 }
 
-export const skillCategories: Category[] = [
+export const skillCategories: SkillCategory[] = [
   {
+    id: 'pentesting',
     title: 'Penetration testing',
+    shortTitle: 'Pentesting',
+    domain: 'red',
     description: 'AI systems, web applications, APIs, and cloud attack paths',
     skills: [
       'Purple Teaming',
@@ -29,7 +37,10 @@ export const skillCategories: Category[] = [
     ],
   },
   {
+    id: 'cloud-endpoint',
     title: 'Cloud & endpoint security',
+    shortTitle: 'Cloud & Endpoint',
+    domain: 'blue',
     description: 'AWS, Azure, Microsoft 365, identity, and device management',
     skills: [
       'AWS Security',
@@ -56,7 +67,10 @@ export const skillCategories: Category[] = [
     ],
   },
   {
+    id: 'frameworks',
     title: 'Testing & control frameworks',
+    shortTitle: 'Frameworks',
+    domain: 'purple',
     description: 'Testing methods, remediation guidance, and control implementation',
     skills: [
       'NIST SP 800-115',
@@ -78,7 +92,10 @@ export const skillCategories: Category[] = [
     ],
   },
   {
+    id: 'scripting-ai',
     title: 'Scripting & AI workflows',
+    shortTitle: 'Scripting & AI',
+    domain: 'purple',
     description: 'Security automation and Claude in red team and blue team work',
     skills: [
       'Python',
@@ -94,7 +111,10 @@ export const skillCategories: Category[] = [
     ],
   },
   {
+    id: 'secops-vendor',
     title: 'Security operations & vendor risk',
+    shortTitle: 'SecOps & Risk',
+    domain: 'blue',
     description: 'Product assessment before procurement, incident handling, and monitoring',
     skills: [
       'Vendor Risk Assessment',
@@ -111,7 +131,10 @@ export const skillCategories: Category[] = [
     ],
   },
   {
+    id: 'leadership',
     title: 'Team leadership & delivery',
+    shortTitle: 'Leadership',
+    domain: 'neutral',
     description: 'Leading penetration testing and working with engineering, IT, and clients',
     skills: [
       'Penetration Testing Leadership',
@@ -123,4 +146,3 @@ export const skillCategories: Category[] = [
     ],
   },
 ]
-

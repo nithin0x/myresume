@@ -5,14 +5,52 @@ import { Check, Copy } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 export default function CopyEmail() {
-  const [state, setState] = useState<'idle' | 'copied' | 'error'>('idle')
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
+  const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle')
+  const timer = useRef<number | null>(null)
+
+  useEffect(() => () => {
+    if (timer.current !== null) window.clearTimeout(timer.current)
+  }, [])
+
   async function copy() {
-    if (timer.current) clearTimeout(timer.current)
-    try { await navigator.clipboard.writeText(profile.email); setState('copied') }
-    catch { setState('error') }
-    timer.current = setTimeout(() => setState('idle'), 3500)
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setStatus('copied')
+    } catch {
+      setStatus('error')
+    }
+    if (timer.current !== null) window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setStatus('idle'), 3200)
   }
-  return <div className="copy-email"><button type="button" className="text-link" onClick={copy}>{state === 'copied' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}Copy email</button><span role="status">{state === 'copied' ? 'Email copied.' : state === 'error' ? 'Select the email address to copy it.' : ''}</span><noscript><style>{`.copy-email { display: none; }`}</style></noscript></div>
+
+  return (
+    <span className="copy-email-wrap">
+      <button
+        type="button"
+        className="btn btn-secondary copy-email-trigger"
+        onClick={copy}
+        data-copied={status === 'copied' ? 'true' : undefined}
+        aria-label={`Copy email address ${profile.email}`}
+      >
+        {status === 'copied' ? (
+          <>
+            <Check aria-hidden="true" />
+            <span>Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy aria-hidden="true" />
+            <span>Copy email</span>
+          </>
+        )}
+      </button>
+      <span className={status === 'error' ? 'copy-error' : 'sr-only'} role="status" aria-live="polite">
+        {status === 'copied'
+          ? 'Email address copied to clipboard.'
+          : status === 'error'
+            ? `Copy unavailable. Select the email address to copy it.`
+            : ''}
+      </span>
+    </span>
+  )
 }
